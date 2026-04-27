@@ -116,3 +116,9 @@ The binary uses two OpenBSD-specific hardening primitives:
 | Hardening | `unveil` return value checked; `LOG_NDELAY` added to `openlog` |
 | Build | `Makefile` supports both GNUstep and macOS toolchains |
 | Install | `install(1)` used for atomic, permission-correct installation |
+
+---
+
+## License
+
+[BSD 2-Clause](LICENSE)
