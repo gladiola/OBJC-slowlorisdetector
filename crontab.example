@@ -1,0 +1,23 @@
+# Crontab entries for slow_monitor
+#
+# Installation:
+#   1. Copy the entry below into /etc/crontab (system-wide) or add it via
+#      crontab -e for the _slowmonitor user.
+#
+#   2. Create the dedicated service account first:
+#        doas useradd -s /sbin/nologin -d /var/empty \
+#                     -c "Slowloris Monitor Account" _slowmonitor
+#
+#   3. Grant _slowmonitor the right to run pfctl without a password via
+#      doas.conf(5):
+#        permit nopass _slowmonitor as root cmd /sbin/pfctl
+#
+# /etc/crontab format: min  hr  dom  mon  dow  user  command
+# Run every 5 minutes as _slowmonitor:
+
+*/5  *  *  *  *  _slowmonitor  /usr/local/bin/slow_monitor
+
+# Optional: override defaults via environment
+# SLOWLORIS_THRESHOLD=30
+# SLOWLORIS_PORTS=80,443,8080
+# */5  *  *  *  *  _slowmonitor  env SLOWLORIS_THRESHOLD=30 SLOWLORIS_PORTS=80,443,8080 /usr/local/bin/slow_monitor
