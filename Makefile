@@ -1,4 +1,4 @@
-# Makefile — build slow_monitor with GNUstep or Apple clang
+# Makefile — build slow_monitor with GNUstep
 #
 # Targets:
 #   all      – compile slow_monitor (default)
@@ -9,33 +9,20 @@ BINARY  = slow_monitor
 SOURCE  = monitor.m
 DESTDIR = /usr/local/bin
 
-# ---------------------------------------------------------------------------
-# Detect toolchain at make-time
-# ---------------------------------------------------------------------------
-GNUSTEP_CONFIG := $(shell command -v gnustep-config 2>/dev/null)
+CC      = cc
+CFLAGS  = -isystem /usr/local/include \
+          -I/usr/local/include/GNUstep \
+          -fobjc-runtime=gnustep-2.0 \
+          -fblocks
+LDFLAGS = -L/usr/local/lib \
+          -lgnustep-base -lobjc2 -lpthread
 
-ifdef GNUSTEP_CONFIG
-    OBJC_FLAGS := $(shell gnustep-config --objc-flags)
-    BASE_LIBS  := $(shell gnustep-config --base-libs)
-    CC         := clang
-    CFLAGS     := $(OBJC_FLAGS)
-    LDFLAGS    := $(BASE_LIBS)
-else
-    # macOS fallback (pledge/unveil not available; for syntax checking only)
-    CC      := clang
-    CFLAGS  := -Wall -Wextra -Wno-unused-parameter
-    LDFLAGS := -framework Foundation
-endif
-
-# ---------------------------------------------------------------------------
-# Rules
-# ---------------------------------------------------------------------------
 .PHONY: all install clean
 
 all: $(BINARY)
 
 $(BINARY): $(SOURCE)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
+	$(CC) $(CFLAGS) -o $(BINARY) $(SOURCE) $(LDFLAGS)
 
 install: $(BINARY)
 	doas install -o root -g wheel -m 700 $(BINARY) $(DESTDIR)/$(BINARY)
