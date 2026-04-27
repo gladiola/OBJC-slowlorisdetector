@@ -1,0 +1,7 @@
+# Build artifacts
+slow_monitor
+
+# Editor swap / backup files
+*.swp
+*.swo
+*~
